@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Bolti Hisab — Voice-First Kirana Ledger</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="app-container">
+    <header class="top-bar">
+      <div>
+        <h1>🎙️ Bolti Hisab</h1>
+        <p class="subtitle">Hands-free Multilingual Udhaar &amp; Khata Assistant • Powered by Wispr Flow</p>
+      </div>
+      <div class="lang-pills">
+        <span>English</span>
+        <span>हिन्दी</span>
+        <span>मराठी</span>
+        <span>বাংলা</span>
+      </div>
+    </header>
+
+    <!-- Summary Cards -->
+    <section class="stats-grid">
+      <div class="stat-card udhaar">
+        <span class="stat-label">Total Udhaar (To Receive)</span>
+        <h2 id="totalUdhaar">₹0</h2>
+      </div>
+      <div class="stat-card jama">
+        <span class="stat-label">Total Jama (Received)</span>
+        <h2 id="totalJama">₹0</h2>
+      </div>
+      <div class="stat-card net">
+        <span class="stat-label">Net Pending Balance</span>
+        <h2 id="netBalance">₹0</h2>
+      </div>
+    </section>
+
+    <!-- Wispr Flow Voice Input Box -->
+    <section class="voice-box">
+      <div class="voice-header">
+        <label for="voiceInput">🎤 Click box &amp; speak with <strong>Wispr Flow</strong> (Press Enter to log):</label>
+        <span class="badge">Auto-Parse Active</span>
+      </div>
+      <div class="input-row">
+        <input
+          type="text"
+          id="voiceInput"
+          placeholder="Try dictating: 'Ramesh ko 250 rupaye ka atta aur chini udhaar diya' or 'Suresh paid 500'"
+          autofocus
+        />
+        <button id="addBtn" class="btn-primary">Log Entry ↵</button>
+      </div>
+      <div class="quick-examples">
+        <span>Try sample voice prompts:</span>
+        <button type="button" class="chip" data-text="Ramesh Sharma ko 320 rupaye ka rashan udhaar diya">🇮🇳 Hindi Udhaar</button>
+        <button type="button" class="chip" data-text="Suresh Patil ne 500 rupaye jama kele">🇮🇳 Marathi Jama</button>
+        <button type="button" class="chip" data-text="Amit Das ke 180 taka chini baki dilam">🇮🇳 Bengali Udhaar</button>
+        <button type="button" class="chip" data-text="Priya Verma paid 450 for milk and bread">🇬🇧 English Paid</button>
+      </div>
+    </section>
+
+    <!-- Customer Filter & Ledger -->
+    <section class="ledger-section">
+      <div class="ledger-header">
+        <h3>📒 Live Kirana Khata</h3>
+        <div class="ledger-actions">
+          <input type="text" id="searchInput" placeholder="Search customer or item..." />
+          <button id="clearAllBtn" class="btn-danger">Reset Demo</button>
+        </div>
+      </div>
+
+      <div class="table-wrapper">
+        <table>
+          <thead>
+            <tr>
+              <th>Time</th>
+              <th>Customer</th>
+              <th>Details / Voice Note</th>
+              <th>Type</th>
+              <th>Amount</th>
+              <th>Action</th>
+            </tr>
+          </thead>
+          <tbody id="ledgerBody"></tbody>
+        </table>
+      </div>
+    </section>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
